@@ -59,11 +59,9 @@ python3 scripts/build.py
 python3 -m http.server 8765 --directory dist
 ```
 
-如需刷新数据，先停止本地服务，再按下面的完整流程运行（采集需要访问厂商网站）：
+如需刷新数据，先停止本地服务，在已克隆的 FreeCloud 目录中运行（采集需要访问厂商网站）：
 
 ```bash
-git clone https://github.com/AIPMAndy/FreeCloud.git
-cd FreeCloud
 python3 scripts/update_offers.py
 python3 scripts/build.py
 python3 -m http.server 8765 --directory dist
