@@ -16,6 +16,8 @@ permissions:
 
 jobs:
   build:
+    outputs:
+      manifest: ${{ steps.hashes.outputs.manifest }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -39,8 +41,16 @@ jobs:
           fi
       - name: Build static site
         run: python scripts/build.py
-      - name: Ensure llms.txt in Pages artifact
-        run: mkdir -p dist && cp llms.txt dist/llms.txt
+      - name: Verify discovery sources and record exact publish bytes
+        id: hashes
+        run: |
+          for file in robots.txt sitemap.xml llms.txt; do cmp "$file" "dist/$file"; done
+          cd dist
+          {
+            echo 'manifest<<HASHES'
+            sha256sum index.html robots.txt sitemap.xml llms.txt assets/app.js assets/style.css data/offers.json data/links.json
+            echo HASHES
+          } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
@@ -58,3 +68,27 @@ jobs:
       - name: Publish site
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify actual Pages bytes
+        env:
+          MANIFEST: ${{ needs.build.outputs.manifest }}
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          test -n "$MANIFEST"
+          test -n "$PAGE_URL"
+          tmp=$(mktemp)
+          trap 'rm -f "$tmp"' EXIT
+          while read -r expected rel; do
+            test -n "$expected"
+            test -n "$rel"
+            ok=0
+            for attempt in $(seq 1 6); do
+              if curl --fail --silent --show-error --location --max-time 20 "${PAGE_URL%/}/$rel" -o "$tmp" && [ "$(sha256sum "$tmp" | cut -d ' ' -f1)" = "$expected" ]; then
+                echo "VERIFIED $rel $expected"
+                ok=1
+                break
+              fi
+              sleep 5
+            done
+            test "$ok" -eq 1 || { echo "Live resource mismatch: $rel"; exit 1; }
+          done <<< "$MANIFEST"

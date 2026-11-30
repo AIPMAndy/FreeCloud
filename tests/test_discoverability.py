@@ -33,6 +33,10 @@ class DiscoverabilityTests(unittest.TestCase):
         self.assertIn("author", linked)
         self.assertNotIn("aggregateRating", linked)
         self.assertNotIn("offers", linked)
+        for name in ("robots.txt", "sitemap.xml", "llms.txt"):
+            self.assertEqual((ROOT / "dist" / name).read_bytes(), (ROOT / name).read_bytes())
+        for marker in ('href="https://aipmandy.github.io/FreeCloud/llms.txt"', "推广链接", "可能为作者带来佣金", "第三方云资源可能收费", "https://www.a6no1.cn/", "https://metaver.vip/services"):
+            self.assertIn(marker, page)
 
     def test_readme_keeps_quick_start_and_author_contact(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -45,6 +49,10 @@ class DiscoverabilityTests(unittest.TestCase):
         self.assertIn("微信号 AIPMAndy", readme)
         self.assertIn("查看活动", readme)
         self.assertIn("data/links.json", readme)
+        self.assertIn("第三方资源可能收费", readme)
+        self.assertIn("可能为作者带来佣金", readme)
+        self.assertIn("https://www.a6no1.cn/", readme)
+        self.assertIn("https://metaver.vip/services", readme)
 
 
 if __name__ == "__main__":
