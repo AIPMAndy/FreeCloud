@@ -23,7 +23,7 @@
 
 **包含什么？**主要模块：能做什么、直接前往活动会场、本地运行、优惠如何更新、换成你的推广链接、部署到自己的 GitHub Pages。
 
-**要花钱吗？**按 MIT 许可免费使用；付费只涉及作者的企业合作与一对一咨询，不影响仓库内容。
+**要花钱吗？**FreeCloud 工具及代码按 MIT 许可免费使用。云服务器、AI 工具等第三方资源可能收费，价格、续费、资格与实际费用以厂商结算页为准；作者咨询与企业合作是独立服务。
 
 **怎么开始？**直接打开 https://aipmandy.github.io/FreeCloud/ 在线阅读；想本地运行或参与贡献，见下方 README 的快速开始部分。
 
@@ -40,7 +40,7 @@
 
 ## 直接前往活动会场
 
-以下是 Andy 的推广入口，由 [`data/links.json`](data/links.json) 配置。
+以下是 Andy 的推广入口，由 [`data/links.json`](data/links.json) 配置。通过推广链接购买可能为作者带来佣金；用户也可通过优惠详情中的官方来源独立核验并购买。不要仅凭采集价格下单，请核对适用资格、期限、续费与最终价格。
 
 | 会场 | 入口 |
 | --- | --- |
@@ -50,7 +50,16 @@
 
 ## 本地运行
 
-需要 Python 3.9+；运行前端无需 npm 安装。
+需要 Python 3.9+；运行前端无需 npm 安装。首次预览可以直接使用仓库已有的观察数据，无须重新采集：
+
+```bash
+git clone https://github.com/AIPMAndy/FreeCloud.git
+cd FreeCloud
+python3 scripts/build.py
+python3 -m http.server 8765 --directory dist
+```
+
+如需刷新数据，先停止本地服务，再按下面的完整流程运行（采集需要访问厂商网站）：
 
 ```bash
 git clone https://github.com/AIPMAndy/FreeCloud.git
@@ -135,4 +144,4 @@ docs/providers.md          国内外推广计划接入记录
 
 [AI酋长Andy](https://github.com/AIPMAndy)，流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
 
-微信 AIPMAndy（微信号 AIPMAndy）
+微信 AIPMAndy（微信号 AIPMAndy） · [个人官网](https://metaver.vip/) · [公司官网](https://www.a6no1.cn/) · [咨询与服务](https://metaver.vip/services)
