@@ -24,7 +24,8 @@ DISCOVERABILITY = (
 
 def build():
     TARGET.mkdir(exist_ok=True)
-    shutil.copy2(ROOT / "index.html", TARGET / "index.html")
+    for name in ("index.html", "robots.txt", "sitemap.xml", "llms.txt"):
+        shutil.copyfile(ROOT / name, TARGET / name)
     shutil.copytree(ROOT / "assets", TARGET / "assets", dirs_exist_ok=True)
     page = (TARGET / "index.html").read_text(encoding="utf-8")
     missing = [marker for marker in DISCOVERABILITY if marker not in page]
