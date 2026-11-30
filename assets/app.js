@@ -9,8 +9,8 @@ const state = { provider: 'all', category: 'all', query: '', sort: 'recommended'
 const $ = (selector) => document.querySelector(selector);
 const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const dateFormat = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
-const formatted = (value) => value ? dateFormat.format(new Date(value)) : '待核对';
-const isFresh = (offer) => offer.status === 'verified' && offer.verifiedAt && Date.now() - new Date(offer.verifiedAt).getTime() < 48 * 60 * 60 * 1000;
+const formatted = (value) => { const time = Date.parse(value); return Number.isFinite(time) ? dateFormat.format(time) : '待核对'; };
+const isFresh = (offer) => { const age = Date.now() - Date.parse(offer.verifiedAt); return offer.status === 'verified' && Number.isFinite(age) && age >= 0 && age < 48 * 60 * 60 * 1000; };
 const outbound = (offer) => state.links[offer.referral] ?? state.data.sources.find((source) => source.id === offer.sourceId).url;
 const outboundRel = (offer) => offer.referral ? 'sponsored noopener' : 'noopener';
 
@@ -95,7 +95,7 @@ document.addEventListener('click', (event) => {
 });
 $('#search').addEventListener('input', (event) => { state.query = event.target.value; render(); });
 $('#sort').addEventListener('change', (event) => { state.sort = event.target.value; render(); });
-$('#reset-filters').addEventListener('click', () => { Object.assign(state, { provider: 'all', category: 'all', query: '' }); $('#search').value = ''; render(); });
+$('#reset-filters').addEventListener('click', () => { Object.assign(state, { provider: 'all', category: 'all', query: '', sort: 'recommended' }); $('#search').value = ''; $('#sort').value = 'recommended'; render(); $('#search').focus(); });
 $('#close-dialog').addEventListener('click', () => $('#offer-dialog').close());
 $('#offer-dialog').addEventListener('click', (event) => { if (event.target === $('#offer-dialog')) { const rect = event.target.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.target.close(); } });
 
