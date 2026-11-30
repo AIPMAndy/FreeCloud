@@ -12,7 +12,11 @@
 ## 这是什么
 
 云服务器、AI 工具与 Agent 部署的开源优惠雷达。追踪云厂商官方活动，展示优惠价格、适用条件与核对时间，直接进入对应厂商的活动会场。
-打开 FreeCloudhttps://aipmandy.github.io/FreeCloud/ · 官方采集数据data/offers.json · 厂商接入调研docs/providers.md
+- [在线工具](https://aipmandy.github.io/FreeCloud/)
+- [采集观察数据（含来源、原文和核验时间）](https://aipmandy.github.io/FreeCloud/data/offers.json)
+- [厂商接入调研](https://github.com/AIPMAndy/FreeCloud/blob/main/docs/providers.md)
+
+数据来自配置的公开官方活动页面；未核验或超过 48 小时的价格不作为当前优惠报价。部分购买链接为推广链接，可能产生佣金。工具免费，第三方资源可能收费，最终价格与资格以厂商结算页面为准。
 
 ## 主要页面
 
@@ -42,6 +46,9 @@
 ## 相关链接
 
 - [作者官网](https://metaver.vip/)
+- [公司官网](https://www.a6no1.cn/)
+- [咨询与服务](https://metaver.vip/services)
+- 微信：AIPMAndy
 - [GitHub 主页](https://github.com/AIPMAndy/AIPMAndy)
 - [开源总目录](https://aipmandy.github.io/)
 - [机器可读摘要](https://aipmandy.github.io/FreeCloud/llms.txt)
