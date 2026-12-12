@@ -23,7 +23,7 @@ try:
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         for width in (360, 390, 1280):
-            page = browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
+            page = browser.new_page(locale="zh-CN", viewport={"width": width, "height": 900}, reduced_motion="reduce")
             errors = []
             page.on("pageerror", lambda exc: errors.append(str(exc)))
             page.route("**/data/offers.json", lambda route: route.fulfill(json=offers))
@@ -57,11 +57,12 @@ try:
             assert not errors, errors
             print(f"PASS Chromium {width}px: freshness, dialog Escape/focus, filters/reset, reduced motion, overflow")
             page.close()
-        page = browser.new_page()
+        page = browser.new_page(locale="en-US")
         page.route("**/data/offers.json", lambda route: route.abort())
         page.goto(url)
         expect(page.locator("#error-state")).to_be_visible()
         expect(page.locator("#fallback-links a")).to_have_count(2)
+        expect(page.locator("#retry")).to_have_text("Try again")
         print("PASS data-fetch failure and fallback links")
         browser.close()
 finally:

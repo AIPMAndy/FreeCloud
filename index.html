@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FreeCloud · 发现值得入手的云优惠</title>
+  <title>FreeCloud · 云服务与 AI 套餐优惠对比</title>
   <meta name="description" content="持续追踪国内外云服务器、AI 工具和 Agent 部署优惠。官方活动来源，清晰的价格与条件。">
   <link rel="canonical" href="https://aipmandy.github.io/FreeCloud/">
   <link rel="alternate" type="text/plain" href="https://aipmandy.github.io/FreeCloud/llms.txt" title="llms.txt">
-  <meta property="og:title" content="FreeCloud · 发现值得入手的云优惠">
+  <meta property="og:title" content="FreeCloud · 云服务与 AI 套餐优惠对比">
   <meta property="og:description" content="持续追踪国内外云服务器、AI 工具和 Agent 部署优惠。官方活动来源，清晰的价格与条件。">
   <meta property="og:url" content="https://aipmandy.github.io/FreeCloud/">
   <meta property="og:image" content="https://aipmandy.github.io/FreeCloud/assets/social-preview.png">
@@ -32,35 +32,41 @@
   </script>
   <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/style.css">
-  <script type="module" src="./assets/app.js"></script>
+  <script defer src="./assets/language.js" blocking="render"></script>
+  <script type="module" src="./assets/app.js" blocking="render"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FreeCloud">
+<meta property="og:image:alt" content="FreeCloud · 比较云服务优惠、资格与费用">
+<meta property="og:locale" content="zh_CN">
 </head>
 <body>
   <a class="skip-link" href="#offers">跳到优惠列表</a>
-  <aside class="sidebar">
-    <a class="brand" href="./" aria-label="FreeCloud 首页"><img src="./assets/logo.svg" alt="" width="36" height="36"><span>FreeCloud<span class="brand-period">.</span></span></a>
-    <p class="sidebar-caption">好云，不必贵。</p>
-    <nav aria-label="主导航">
-      <button class="nav-item active" data-category="all"><span class="nav-symbol">▦</span>发现全部<span id="nav-count" class="nav-count">—</span></button>
-      <button class="nav-item" data-category="server"><span class="nav-symbol">▤</span>云服务器</button>
-      <button class="nav-item" data-category="ai"><span class="nav-symbol">✳</span>AI 工具与模型</button>
-      <button class="nav-item" data-category="agent"><span class="nav-symbol">⌘</span>Agent 部署</button>
-      <a class="nav-item" href="#updates"><span class="nav-symbol">↗</span>优惠动态</a>
-    </nav>
-    <div class="sidebar-bottom">
-      <div class="radar-note"><span class="radar-icon" aria-hidden="true">◎</span><strong>优惠雷达</strong><p>定时追踪官方活动<br>把好价格留在这里</p></div>
-      <a class="github-link" href="https://github.com/AIPMAndy/FreeCloud" target="_blank" rel="noopener">GitHub 开源项目 <span>↗</span></a>
-      <p class="byline">Made by <a href="https://github.com/AIPMAndy">Andy</a></p>
-    </div>
-  </aside>
   <main>
-    <header class="topbar"><span>云优惠发现站</span><div><span class="update-icon" aria-hidden="true">↻</span><span id="last-check">正在读取最新优惠</span><a href="https://github.com/AIPMAndy/FreeCloud" target="_blank" rel="noopener">Star on GitHub ↗</a></div></header>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy"><div class="eyebrow">LESS SPEND. MORE BUILD.</div><h1 id="hero-title">把云成本降下来。<br><span>把好想法跑起来。</span></h1><p>云服务器、AI 工具、Agent 部署。<br>帮你发现官网里的好价格，把预算留给创造。</p><a class="primary-button" href="#offers">发现今日优惠 <span>↗</span></a></div>
-      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="cloud-mark"><img src="./assets/logo.svg" alt="" width="120" height="120"></div><div class="floating-label cloud-label">CLOUD / 少花一点</div><div class="floating-label build-label">BUILD / 多做一点 ↗</div><span class="art-cross cross-one">+</span><span class="art-cross cross-two">+</span></div>
+    <header class="mast">
+      <a class="brand" href="./"><img src="./assets/logo.svg" alt="" width="33" height="33">FreeCloud</a>
+      <a class="history" href="#updates">优惠动态</a>
+      <a href="https://github.com/AIPMAndy/FreeCloud" target="_blank" rel="noopener">GitHub ↗</a>
+      <button id="language" type="button" lang="en" aria-label="EN · Switch to English">EN</button>
+    </header>
+    <section class="cover">
+      <div><div class="label">FreeCloud / <span>云服务优惠</span></div>
+        <h1>先看条件，再看价格。</h1>
+        <p>选两项优惠，对照资格、计费周期和来源。</p>
+        <nav aria-label="筛选类型">
+          <button data-category="all" class="active">全品类 <span id="nav-count">—</span></button>
+          <button data-category="server">云服务器</button>
+          <button data-category="ai">AI 工具与模型</button>
+          <button data-category="agent">Agent 部署</button>
+        </nav>
+      </div>
+      <div class="ticket">
+        <strong id="last-check">正在读取最新优惠</strong>
+        <div class="counts"><span><b id="offer-count">—</b>条优惠</span><span><b id="provider-count">—</b>家厂商</span><span><b id="source-count">—</b>个来源</span></div>
+        <div class="perforation"></div><div class="barcode" aria-hidden="true"></div><small>FREECLOUD &nbsp; / &nbsp; UTC +08</small>
+      </div>
     </section>
-    <section class="status-strip" aria-label="收录概况"><div><strong id="offer-count">—</strong><span>条优惠收录</span></div><div><strong id="provider-count">—</strong><span>家云厂商</span></div><div><strong id="source-count">—</strong><span>个官方来源</span></div><p>每 6 小时追踪一次<span>直接前往云厂商活动会场</span></p></section>
     <section id="offers" class="offers-section" aria-labelledby="offers-title">
-      <div class="section-heading"><div><span class="section-kicker">THE GOOD FINDS</span><h2 id="offers-title">值得看看的优惠</h2></div><span id="result-count" class="muted" aria-live="polite"></span></div>
+      <div class="section-heading"><div><h2 id="offers-title">折扣清单</h2></div><span id="result-count" class="muted" aria-live="polite"></span></div>
       <p class="muted">部分活动入口为推广链接，购买可能为作者带来佣金。工具免费，第三方云资源可能收费；请在厂商页面核对资格、期限、续费及最终价格。</p>
       <div class="filters">
         <div class="provider-filters" role="group" aria-label="筛选云厂商">
@@ -70,17 +76,22 @@
           <button class="filter-button" data-provider="hoody" aria-pressed="false"><span class="provider-dot hoody-dot"></span>Hoody</button>
           <button class="filter-button" data-provider="experiential-labs" aria-pressed="false"><span class="provider-dot experiential-labs-dot"></span>Experiential Labs</button>
         </div>
-        <div class="search-sort"><label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜产品、用途、关键词" aria-label="搜索优惠"></label><label class="sort-label"><span class="sr-only">优惠排序</span><select id="sort"><option value="recommended">精选排序</option><option value="latest">最近变化</option></select></label></div>
+        <div class="search-sort"><label class="search-box"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="搜优惠" aria-label="搜索优惠"></label><label class="sort-label"><span class="sr-only">优惠排序</span><select id="sort"><option value="recommended">精选排序</option><option value="latest">最近变化</option></select></label></div>
       </div>
-      <div id="offer-grid" class="offer-grid" aria-live="polite"><div class="loading">正在收集好价格…</div></div>
-      <div id="empty-state" class="empty-state" hidden><span>⌕</span><h3>暂时没有匹配的优惠</h3><p>换个关键词，或查看全部厂商。</p><button id="reset-filters" class="secondary-button">查看全部优惠</button></div>
-      <div id="error-state" class="empty-state" hidden><h3>优惠暂时没有加载成功</h3><p>请刷新重试，也可以直接前往官方会场。</p><div id="fallback-links"></div></div>
+      <aside class="comparison" hidden>
+        <span id="chosen" role="status"></span><button id="clear">清空</button>
+        <button id="compare" aria-expanded="false" aria-controls="side-by-side">对比所选</button><span id="pick-names" role="group" aria-label="移除已选优惠"></span>
+      </aside>
+      <div id="side-by-side" hidden><div id="versus"></div><button class="share-link" data-share>分享对比</button></div>
+      <div id="offer-grid" class="offer-grid" aria-live="polite" aria-busy="true"><div class="loading">正在读取优惠清单…</div></div>
+      <div id="empty-state" class="empty-state" hidden><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><h3>暂时没有匹配的优惠</h3><p>换个关键词，或查看全部厂商。</p><button id="reset-filters" class="secondary-button">查看全部优惠</button></div>
+      <div id="error-state" class="empty-state" hidden><h3 role="alert">优惠暂时没有加载成功</h3><p>请重新加载清单，也可以直接查看厂商活动。</p><button id="retry" type="button" class="primary-button">重新加载</button><div id="fallback-links"></div></div>
     </section>
     <section id="updates" class="updates-section" aria-labelledby="updates-title"><div class="section-heading"><div><span class="section-kicker">ON THE RADAR</span><h2 id="updates-title">优惠动态</h2></div><a href="./data/offers.json" target="_blank" rel="noopener">查看开放数据 ↗</a></div><div class="updates-layout"><div id="updates-list" class="updates-list"></div><div class="updates-note"><span>KEEP BUILDING.</span><h3>少翻几个页面，<br>多做一点喜欢的事。</h3><p>持续收录官方活动里的价格与福利。<br>关注服务器，也关注 AI 时代的新工具。</p><a href="https://github.com/AIPMAndy/FreeCloud/issues" target="_blank" rel="noopener">分享一个新发现 ↗</a></div></div></section>
     <footer><a class="footer-brand" href="./">FreeCloud.</a><span>发现好云，轻松开工。</span><a href="https://github.com/AIPMAndy/FreeCloud" target="_blank" rel="noopener">MIT 开源 · Built by Andy ↗</a></footer>
-    <p class="muted">AI 酋长 Andy · 微信 AIPMAndy · <a href="https://metaver.vip/">个人官网</a> · <a href="https://www.a6no1.cn/">公司官网</a> · <a href="https://metaver.vip/services">咨询与服务</a></p>
+    <p class="by"><span class="idcopy"><span>微信 <b id="contact-id">AIPMAndy</b></span> <button type="button" data-andy aria-label="复制微信号 AIPMAndy">复制</button></span> · <a href="https://metaver.vip/">个人官网</a> · <a href="https://www.a6no1.cn/">公司官网</a> · <a href="https://x.com/AIPMAndy" target="_blank" rel="noopener noreferrer">X @AIPMAndy</a> · <a href="https://metaver.vip/services">咨询与服务</a></p>
   </main>
-  <dialog id="offer-dialog" aria-labelledby="dialog-title"><button id="close-dialog" class="dialog-close" aria-label="关闭优惠详情">×</button><div id="dialog-content"></div></dialog>
+  <dialog id="offer-dialog" aria-labelledby="dialog-title"><button id="close-dialog" class="dialog-close" aria-label="关闭优惠详情"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="dialog-content"></div></dialog>
   <div id="toast" class="toast" role="status" hidden></div>
   <noscript><p>请启用 JavaScript 查看最新优惠数据。也可在 GitHub 仓库读取 data/offers.json。</p></noscript>
 </body>
