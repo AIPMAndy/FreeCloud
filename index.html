@@ -52,6 +52,7 @@
       <div><div class="label">FreeCloud / <span>云服务优惠</span></div>
         <h1>先看条件，再看价格。</h1>
         <p>选两项优惠，对照资格、计费周期和来源。</p>
+        <button id="compare-example" type="button" hidden>对比两款 Agent 云服务 →</button>
         <nav aria-label="筛选类型">
           <button data-category="all" class="active">全品类 <span id="nav-count">—</span></button>
           <button data-category="server">云服务器</button>
@@ -78,11 +79,28 @@
         </div>
         <div class="search-sort"><label class="search-box"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="搜优惠" aria-label="搜索优惠"></label><label class="sort-label"><span class="sr-only">优惠排序</span><select id="sort"><option value="recommended">精选排序</option><option value="latest">最近变化</option></select></label></div>
       </div>
+      <p id="shared-offers" role="status" hidden>部分优惠已下架，请从当前清单重新选择。</p>
       <aside class="comparison" hidden>
         <span id="chosen" role="status"></span><button id="clear">清空</button>
         <button id="compare" aria-expanded="false" aria-controls="side-by-side">对比所选</button><span id="pick-names" role="group" aria-label="移除已选优惠"></span>
       </aside>
-      <div id="side-by-side" hidden><div id="versus"></div><button class="share-link" data-share>分享对比</button></div>
+      <div id="side-by-side" hidden>
+        <h3 id="compare-heading" tabindex="-1">先核对计费方式</h3>
+        <p class="compare-note">起步价可能对应不同期限和规格。请先核实续费、地域与适用资格。</p>
+        <div id="versus"></div><button class="share-link" data-share>分享对比</button><details id="inquiry">
+  <summary>咨询提纲 · 规划企业 AI 试点预算</summary>
+  <div class="brief-body">
+    <p>如需 AI 工作流咨询，可先与 Andy 确认目标、交付和费用。使用本站无需咨询。</p>
+    <label for="brief-draft">编辑咨询提纲</label>
+    <textarea id="brief-draft" rows="6" maxlength="900" autocomplete="off" spellcheck="false" aria-describedby="brief-note"></textarea>
+    <p id="brief-note">只在本页编辑。请勿填入密码、地址或内部资料。复制后可自行发给微信 AIPMAndy。</p>
+    <div class="brief-actions">
+      <button type="button" id="copy-brief">复制提纲</button>
+      <a id="consult-scope" href="https://www.a6no1.cn/contact" target="_blank" rel="noopener noreferrer">查看咨询流程 ↗</a>
+    </div>
+    <div id="brief-status" role="status"></div>
+  </div>
+</details></div>
       <div id="offer-grid" class="offer-grid" aria-live="polite" aria-busy="true"><div class="loading">正在读取优惠清单…</div></div>
       <div id="empty-state" class="empty-state" hidden><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><h3>暂时没有匹配的优惠</h3><p>换个关键词，或查看全部厂商。</p><button id="reset-filters" class="secondary-button">查看全部优惠</button></div>
       <div id="error-state" class="empty-state" hidden><h3 role="alert">优惠暂时没有加载成功</h3><p>请重新加载清单，也可以直接查看厂商活动。</p><button id="retry" type="button" class="primary-button">重新加载</button><div id="fallback-links"></div></div>

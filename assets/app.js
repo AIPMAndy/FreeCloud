@@ -155,6 +155,7 @@ async function init() {
       if (state.data.offers.some(offer => offer.id === id)) selection.add(id);
     }
     render(); renderUpdates();
+    $('#shared-offers').hidden = !shared.length || selection.size === 2;
     if (selection.size === 2) openComparison();
     if (retrying) $('#search').focus();
   } catch {
@@ -178,6 +179,7 @@ const selection = new Set();
 const compareSection = $('#side-by-side');
 function updateComparison() {
   const selected = state.data.offers.filter(o => selection.has(o.id));
+  $('#compare-example').hidden = selection.size > 0 || !sampleIds.every(id => state.data.offers.some(o => o.id === id));
   $('.comparison').hidden = !selected.length;
   $('#compare').disabled = selected.length !== 2;
   $('#chosen').textContent = selected.length + ' / 2';
@@ -211,16 +213,26 @@ function updateComparison() {
     const show = isObserved(offer) || isFresh(offer);
     return '<article><small>'+providers[offer.provider].name+'</small><h3>'+escapeHtml(offer.title)+'</h3>'
       + '<p><b>'+escapeHtml(show ? offer.priceLabel : '最新价格待核对')+'</b> <span>'+escapeHtml(show ? offer.priceSuffix : '')+'</span></p>'
+      + '<small class="source-type">'+(isObserved(offer) ? '仅限特定账号' : show ? '近期来源记录' : '官方价格待核对')+'</small>'
       + '<p>'+escapeHtml(offer.detail)+'</p><button class="secondary-button" data-detail="'+escapeHtml(offer.id)+'">价格条件与来源</button></article>';
   }).join('');
-  shared.hash = 'offers';
+  shared.hash = 'side-by-side';
   $('[data-share]').dataset.share = shared.href;
 }
 function openComparison() {
   compareSection.hidden = false;
   $('#compare').setAttribute('aria-expanded','true');
-  compareSection.scrollIntoView({block:'nearest'});
+  $('#shared-offers').hidden = true;
+  compareSection.scrollIntoView({block:'start'});
+  $('#compare-heading').focus({preventScroll:true});
 }
+const sampleIds = ['aliyun-agent','tencent-agent'];
+$('#compare-example').addEventListener('click', () => {
+  if (!state.data || selection.size) return;
+  for (const id of sampleIds) selection.add(id);
+  updateComparison();
+  openComparison();
+});
 $('#offer-grid').addEventListener('click', event => {
   const pick = event.target.closest('[data-pick]');
   if (!pick) return;

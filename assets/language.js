@@ -2,6 +2,19 @@
 const englishOfferText = (() => {
   const key = 'FreeCloud:language';
   const words = {
+  "咨询提纲 · 规划企业 AI 试点预算": "Brief · Plan an AI pilot budget",
+  "如需 AI 工作流咨询，可先与 Andy 确认目标、交付和费用。使用本站无需咨询。": "For optional AI workflow consulting, agree on goals, deliverables and fees with Andy first. The site is free to use.",
+  "编辑咨询提纲": "Edit your brief",
+  "只在本页编辑。请勿填入密码、地址或内部资料。复制后可自行发给微信 AIPMAndy。": "Edited only on this page. Omit passwords, addresses and internal data. Copy and send it yourself to AIPMAndy on WeChat.",
+  "复制提纲": "Copy brief",
+  "查看咨询流程 ↗": "How consultations work ↗",
+  "对比两款 Agent 云服务 →": "Compare two Agent hosting offers →",
+  "部分优惠已下架，请从当前清单重新选择。": "Some offers are no longer listed. Choose a new pair from the current list.",
+  "先核对计费方式": "Check the billing terms first",
+  "起步价可能对应不同期限和规格。请先核实续费、地域与适用资格。": "Starting prices can cover different terms and configurations. Check renewal, region and eligibility.",
+  "仅限特定账号": "Account-specific",
+  "官方价格待核对": "Confirm current pricing",
+  "近期来源记录": "Recently checked",
   "移除已选优惠": "Remove a selected offer",
   "微信": "WeChat",
   "微信 AIPMAndy": "WeChat AIPMAndy",
@@ -297,6 +310,7 @@ const englishOfferText = (() => {
     const en = document.documentElement.lang === 'en';
     try {
       await navigator.clipboard.writeText(text);
+      if (!contact) document.dispatchEvent(new Event('freekit:copied'));
       message.textContent = contact ? (en ? 'WeChat ID copied' : '已复制微信号 AIPMAndy') : (en ? 'Link copied' : '已复制链接');
       timer = setTimeout(() => message.replaceChildren(), 2400);
     } catch {
@@ -310,6 +324,71 @@ const englishOfferText = (() => {
       close.onclick = () => { message.replaceChildren(); button.focus(); };
       message.replaceChildren(help, input, close);
       input.focus(); input.select();
+    }
+  });
+})();
+
+// Only coarse, in-page actions. No requests, persistent identifiers or user text.
+(() => {
+  const form = document.getElementById('inquiry');
+  if (!form) return;
+  const lang = () => document.documentElement.lang === 'en';
+  const fromShare = new URLSearchParams(location.search).has('compare');
+  const source = fromShare ? 'shared-link' : !document.referrer ? 'direct' :
+    document.referrer.startsWith(location.origin + '/') ? 'same-site' : 'referral';
+  function step(event) {
+    document.dispatchEvent(new CustomEvent('freekit:step', {
+      detail: { product: 'FreeCloud', event, source, language: lang() ? 'en' : 'zh' }
+    }));
+  }
+  step('view');
+  let activated = false;
+  function activate(event) {
+    if (activated || !event.isTrusted || !event.target.closest('#compare-example,[data-detail],#compare[aria-expanded="true"]')) return;
+    if (event.type === 'click' && event.target.matches('input,select')) return;
+    if (event.target.matches('input,select') && !event.target.validity.valid) return;
+    activated = true;
+    step('activate');
+  }
+  document.addEventListener('click', activate);
+  document.addEventListener('submit', activate);
+  document.addEventListener('change', activate);
+  document.addEventListener('freekit:copied', () => step('share_copy'));
+  const draft = document.getElementById('brief-draft');
+  const note = document.getElementById('brief-status');
+  const contact = document.getElementById('consult-scope');
+  let edited = false;
+  draft.addEventListener('input', () => { edited = true; note.textContent = ''; });
+  const meta = [...document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]')].map(el => [el,el.content]);
+  function translate() {
+    if (!edited) draft.value = lang()
+      ? 'FreeCloud\n1. My role and stage\n2. Objective and deadline\n3. Current obstacle (e.g. defining a low-cost test of a business goal)\n4. Preferred support (one session or follow-up)'
+      : 'FreeCloud\n1. 我的角色和阶段\n2. 目标和时间范围\n3. 卡点（例如如何把试用成本和业务验证目标对应起来）\n4. 希望单次咨询还是分阶段陪跑';
+    note.textContent = '';
+    for (const [el, original] of meta) el.content = lang() ? 'Compare two cloud offers, check billing terms and share the pair. Confirm renewal and eligibility with each provider.' : original;
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.content = document.title;
+    const ogLocale = document.querySelector('meta[property="og:locale"]');
+    if (ogLocale) ogLocale.content = lang() ? 'en_US' : 'zh_CN';
+  }
+  translate();
+  document.addEventListener('languagechange', translate);
+  form.addEventListener('toggle', () => { if (form.open) step('brief_open'); });
+  contact.addEventListener('click', () => step('consult_info'));
+  document.getElementById('copy-brief').addEventListener('click', async () => {
+    if (!draft.value.trim()) {
+      note.textContent = lang() ? 'Add a goal before copying.' : '请先写下目标。';
+      draft.focus();
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(draft.value.trim());
+      note.textContent = lang() ? 'Copied. Nothing was sent.' : '提纲已复制，尚未发送。';
+      step('brief_copy');
+    } catch {
+      draft.focus();
+      draft.select();
+      note.textContent = lang() ? 'Copy the selected text manually.' : '请手动复制已选中的提纲。';
     }
   });
 })();
