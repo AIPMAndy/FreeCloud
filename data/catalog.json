@@ -4,6 +4,7 @@
     {"id": "aliyun-ai", "provider": "aliyun", "name": "阿里云 AI 优惠会场", "url": "https://www.aliyun.com/benefit", "anchor": "Qwen4-Max", "stop": "为什么选择阿里云"},
     {"id": "aliyun-agent", "provider": "aliyun", "name": "阿里云 Agent 部署活动", "url": "https://www.aliyun.com/activity/ecs/clawdbot", "anchor": "快速部署你的", "stop": "邀请好友来养虾"},
     {"id": "tencent-market", "provider": "tencent", "name": "腾讯云官方优惠会场", "url": "https://cloud.tencent.com/act", "discoverActivity": true, "anchor": "Token Plan 低至", "stop": "为什么选择腾讯云"},
+    {"id": "tencent-lighthouse-sale", "provider": "tencent", "name": "腾讯云轻量云专场", "url": "https://cloud.tencent.com/act/pro/lhsale", "anchor": "超值特惠 · 新老同享", "stop": "轻量“全家桶”专区"},
     {"id": "workbuddy", "provider": "tencent", "name": "WorkBuddy 官方产品页", "url": "https://cloud.tencent.com/product/workbuddy", "anchor": "WorkBuddy", "stop": "常见问题"},
     {"id": "hoody-pricing", "provider": "hoody", "name": "Hoody 官方定价", "url": "https://hoody.com/pricing/", "anchor": "Plans and prices", "stop": "Next: Plus when you need"},
     {"id": "experiential-labs-pricing", "provider": "experiential-labs", "name": "Experiential Labs 官方定价", "url": "https://www.experientiallabs.ai/pricing", "anchor": "What does unlimited mean?", "stop": "Can I bring my own provider keys?"}
@@ -11,6 +12,25 @@
   "offers": [
     {"id": "aliyun-agent", "provider": "aliyun", "sourceId": "aliyun-agent", "referral": "aliyun", "category": "agent", "title": "OpenClaw / Hermes 云端部署", "description": "轻量服务器与 Token Plan 组合，适合搭建自己的常驻 AI 助手。", "detail": "组合购起价；机型、地域与套餐以会场可选项为准。", "tags": ["零代码部署", "轻量服务器"], "pricePattern": "轻量服务器\\+Token Plan组合购，\\s*(?P<amount>\\d+(?:\\.\\d+)?)元起", "priceSuffix": "起 / 组合购", "priority": 1},
     {"id": "tencent-agent", "provider": "tencent", "sourceId": "tencent-market", "referral": "tencent", "category": "server", "title": "Lighthouse Agent 4 核 4G", "description": "面向 AI Agent 的云服务器，新客年度入门配置。", "detail": "限新客；进入腾讯云会场选择对应机型、地域与库存。", "tags": ["新客专享", "4 核 4G"], "pricePattern": "Lighthouse Agent\\s*4核4G\\s*新客\\s*(?P<amount>\\d+(?:\\.\\d+)?)元/年起", "priceSuffix": "起 / 年", "priority": 2},
+    {
+      "id": "tencent-lighthouse-overseas-linux",
+      "provider": "tencent",
+      "sourceId": "tencent-lighthouse-sale",
+      "category": "server",
+      "title": "腾讯云轻量应用服务器 · 海外 Linux",
+      "description": "海外 2 核 Linux 限时付费优惠，活动至 12 月 30 日。12/12 实购地点为美国硅谷，当前地域和库存请登录核对。",
+      "detail": "12 月 12 日硅谷实购样本：Linux，2 核、2 GB 内存、40 GB 系统盘，活动档标示 20 Mbps。国内站实名认证的新老用户可参与，按活动规则限购。登录活动页，在「新老同享」选择「轻量 海外2核(Linux)」。首年报价、账号资格、可选地域、库存、续费价格及附加费用以实际结算为准。",
+      "tags": ["新老同享", "2 核", "海外 Linux", "限时付费"],
+      "expiresAt": "2026-12-31T00:00:00+08:00",
+      "accountObservation": {
+        "observedOn": "2026-12-12",
+        "amount": 99,
+        "priceLabel": "¥99",
+        "priceSuffix": "首年 · 12/12 实测",
+        "evidence": "「新老同享」专区包含「轻量 海外2核(Linux)」，活动至 2026 年 12 月 30 日。"
+      },
+      "priority": 2
+    },
     {"id": "aliyun-meoo", "provider": "aliyun", "sourceId": "aliyun-market", "referral": "aliyun", "category": "ai", "title": "秒悟 Pro 个人进阶版", "description": "通过自然语言创作前后端应用，适合快速验证产品想法。", "detail": "个人进阶版；价格来自官方会场，套餐权益以购买页为准。", "tags": ["AI 应用开发", "个人套餐"], "pricePattern": "Pro\\s*个人进阶版.{0,70}?[¥￥]\\s*(?P<amount>\\d+(?:\\.\\d+)?)\\s*/月", "priceSuffix": "/ 月", "priority": 3},
     {"id": "aliyun-qoder", "provider": "aliyun", "sourceId": "aliyun-ai", "referral": "aliyun", "category": "ai", "title": "Qoder AI 编程优惠", "description": "从代码补全到项目任务，探索 AI 编程工具的活动套餐。", "detail": "会场宣传起价；订阅周期和适用套餐请在活动页选择。", "tags": ["AI 编程", "活动起价"], "pricePattern": "Qoder\\s*低至\\s*(?P<amount>\\d+(?:\\.\\d+)?)元", "priceSuffix": "起", "priority": 4},
     {"id": "tencent-token", "provider": "tencent", "sourceId": "tencent-market", "referral": "tencent", "category": "ai", "title": "腾讯云 Token Plan", "description": "多款国产大模型组合订阅，用于 Agent 与编程工具。", "detail": "会场宣传起价；模型、积分和订阅条件请查看当前套餐。", "tags": ["模型订阅", "Agent"], "pricePattern": "Token Plan\\s*低至\\s*(?P<amount>\\d+(?:\\.\\d+)?)元/月", "priceSuffix": "起 / 月", "priority": 5},

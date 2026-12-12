@@ -159,11 +159,20 @@ def collect(catalog, previous, fetched, now):
         sources.append(record)
     offers, changes = [], []
     for spec in catalog["offers"]:
+        expires_at = spec.get("expiresAt")
+        if expires_at and datetime.fromisoformat(now) >= datetime.fromisoformat(expires_at):
+            continue
         old = old_offers.get(spec["id"], {})
+        public = {key: value for key, value in spec.items()
+                  if key not in {"pricePattern", "benefitPattern", "benefitLabel", "accountObservation"}}
+        public["checkedAt"] = now
+        observation = spec.get("accountObservation")
+        if observation:
+            public.update(observation, status="observed", changedAt=old.get("changedAt") or now)
+            offers.append(public)
+            continue
         result = fetched[spec["sourceId"]]
         extracted = extract_offer(spec, result["text"]) if "text" in result else None
-        public = {key: value for key, value in spec.items() if key not in {"pricePattern", "benefitPattern", "benefitLabel"}}
-        public["checkedAt"] = now
         if extracted:
             public.update(extracted, status="verified", verifiedAt=now)
             changed = old.get("priceLabel") != extracted["priceLabel"] or old.get("priceSuffix") != extracted["priceSuffix"]

@@ -42,6 +42,25 @@ class CollectorTests(unittest.TestCase):
         self.assertIsNone(result["offers"][0]["amount"])
         self.assertEqual(result["offers"][0]["status"], "unconfirmed")
 
+    def test_account_observation_survives_refresh_once_until_campaign_expires(self):
+        catalog = collector.load_json(MODULE.parents[1] / "data/catalog.json")
+        offer = next(item for item in catalog["offers"] if item["id"] == "tencent-lighthouse-overseas-linux")
+        source = next(item for item in catalog["sources"] if item["id"] == offer["sourceId"])
+        catalog = {"sources": [source], "offers": [offer]}
+        official = {source["id"]: {"text": "上海 Linux 58元/年 轻量 海外2核(Windows) 149元/年", "resolvedUrl": source["url"]}}
+        first = collector.collect(catalog, {}, official, "2026-12-12T04:00:00+00:00")
+        unavailable = {source["id"]: {"error": "timeout"}}
+        last = collector.collect(catalog, first, unavailable, "2026-12-30T15:59:59+00:00")
+        self.assertEqual(len(last["offers"]), 1)
+        observation = last["offers"][0]
+        self.assertEqual((observation["status"], observation["amount"], observation["observedOn"]), ("observed", 99, "2026-12-12"))
+        self.assertEqual(observation["changedAt"], first["offers"][0]["changedAt"])
+        self.assertNotIn("verifiedAt", observation)
+        self.assertNotIn("referral", observation)
+        self.assertEqual(last["changes"], [])
+        expired = collector.collect(catalog, last, official, "2026-12-30T16:00:00+00:00")
+        self.assertEqual(expired["offers"], [])
+
     def test_source_region_removes_unrelated_footer_prices(self):
         text = collector.source_region("header 开始 新客 68元/年 页尾 免费试用", {"anchor": "开始", "stop": "页尾"})
         self.assertNotIn("免费试用", text)

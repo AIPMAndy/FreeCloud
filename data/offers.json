@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T15:11:39+00:00",
+  "generatedAt": "2026-12-12T03:38:22+00:00",
   "sources": [
     {
       "id": "aliyun-market",
@@ -72,6 +72,21 @@
       "resolvedUrl": "https://cloud.tencent.com/act/pro/double11-202611?from=30507",
       "fingerprint": "ba31f19abb01cb1a8be85cdffc6c89af0ab242aca604eec616a39aa4d0298df6",
       "changedAt": "2026-12-11T15:11:39+00:00"
+    },
+    {
+      "id": "tencent-lighthouse-sale",
+      "provider": "tencent",
+      "name": "腾讯云轻量云专场",
+      "url": "https://cloud.tencent.com/act/pro/lhsale",
+      "checkedAt": "2026-12-12T03:38:22+00:00",
+      "status": "ok",
+      "signals": [
+        "，免费独立公网IP。新老用户同享，低至 6折 ！ 轻量 海外2核(Linux) 轻量 海外2"
+      ],
+      "verifiedAt": "2026-12-12T03:38:22+00:00",
+      "resolvedUrl": "https://cloud.tencent.com/act/pro/lhsale",
+      "fingerprint": "7d882b9ee596d70689bb01d5645d0552f42d5c6cc8521601b4fc93828aeeb56d",
+      "changedAt": "2026-12-12T03:38:22+00:00"
     },
     {
       "id": "workbuddy",
@@ -161,6 +176,31 @@
       "status": "verified",
       "verifiedAt": "2026-12-11T15:11:39+00:00",
       "changedAt": "2026-11-14T14:07:52+00:00"
+    },
+    {
+      "id": "tencent-lighthouse-overseas-linux",
+      "provider": "tencent",
+      "sourceId": "tencent-lighthouse-sale",
+      "category": "server",
+      "title": "腾讯云轻量应用服务器 · 海外 Linux",
+      "description": "海外 2 核 Linux 限时付费优惠，活动至 12 月 30 日。12/12 实购地点为美国硅谷，当前地域和库存请登录核对。",
+      "detail": "12 月 12 日硅谷实购样本：Linux，2 核、2 GB 内存、40 GB 系统盘，活动档标示 20 Mbps。国内站实名认证的新老用户可参与，按活动规则限购。登录活动页，在「新老同享」选择「轻量 海外2核(Linux)」。首年报价、账号资格、可选地域、库存、续费价格及附加费用以实际结算为准。",
+      "tags": [
+        "新老同享",
+        "2 核",
+        "海外 Linux",
+        "限时付费"
+      ],
+      "expiresAt": "2026-12-31T00:00:00+08:00",
+      "priority": 2,
+      "checkedAt": "2026-12-12T03:38:22+00:00",
+      "observedOn": "2026-12-12",
+      "amount": 99,
+      "priceLabel": "¥99",
+      "priceSuffix": "首年 · 12/12 实测",
+      "evidence": "「新老同享」专区包含「轻量 海外2核(Linux)」，活动至 2026 年 12 月 30 日。",
+      "status": "observed",
+      "changedAt": "2026-12-12T03:38:22+00:00"
     },
     {
       "id": "aliyun-meoo",
