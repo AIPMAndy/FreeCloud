@@ -36,7 +36,7 @@ def build():
     (TARGET / "data").mkdir(exist_ok=True)
     for name in ("offers.json", "links.json"):
         data = json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
-        (TARGET / "data" / name).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        (TARGET / "data" / name).write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (TARGET / ".nojekyll").touch()
     print(f"Built {TARGET}")
 

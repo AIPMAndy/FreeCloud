@@ -38,6 +38,13 @@ class DiscoverabilityTests(unittest.TestCase):
         for marker in ('href="https://aipmandy.github.io/FreeCloud/llms.txt"', "推广链接", "可能为作者带来佣金", "第三方云资源可能收费", "https://www.a6no1.cn/", "https://metaver.vip/services"):
             self.assertIn(marker, page)
 
+    def test_built_data_preserves_every_public_field(self):
+        site_build.build()
+        for name in ("offers.json", "links.json"):
+            original = json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
+            built = json.loads((ROOT / "dist" / "data" / name).read_text(encoding="utf-8"))
+            self.assertEqual(built, original)
+
     def test_readme_keeps_quick_start_and_author_contact(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("python3 scripts/update_offers.py\npython3 scripts/build.py\npython3 -m http.server 8765 --directory dist", readme)
