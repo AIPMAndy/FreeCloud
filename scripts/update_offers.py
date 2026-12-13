@@ -149,7 +149,8 @@ def collect(catalog, previous, fetched, now):
         record.pop("anchor", None)
         record.pop("stop", None)
         if "error" in result:
-            record.update(status="unavailable", error=result["error"], signals=old.get("signals", []),
+            record.update(status="unavailable", error=result["error"],
+                          resolvedUrl=old.get("resolvedUrl", source["url"]), signals=old.get("signals", []),
                           verifiedAt=old.get("verifiedAt"), changedAt=old.get("changedAt"), fingerprint=old.get("fingerprint"))
         else:
             signals = extract_signals(result["text"])

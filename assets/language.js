@@ -147,6 +147,8 @@ const englishOfferText = (() => {
   "官方活动原文（上次采集记录）": "Last recorded excerpt",
   "账号实测日期": "Sample date",
   "上次核对 / 最近检查": "Verified / last checked",
+  "来源待核对": "Source needs verification",
+  "入口待核对": "Offer link needs verification",
   "采集来源": "Source",
   "暂未提取到明确价格，请前往会场查看。": "No price recorded. Check the provider.",
   "搜索优惠": "Search offers",

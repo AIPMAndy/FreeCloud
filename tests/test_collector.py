@@ -19,12 +19,13 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(collector.extract_offer(self.offer, text)["amount"], 68)
 
     def test_unavailable_source_retains_last_price_but_marks_stale(self):
-        first = collector.collect(self.catalog, {}, {"official": {"text": "新客 68元/年", "resolvedUrl": "https://www.aliyun.com/"}}, "first")
+        first = collector.collect(self.catalog, {}, {"official": {"text": "新客 68元/年", "resolvedUrl": "https://www.aliyun.com/act/latest"}}, "first")
         second = collector.collect(self.catalog, first, {"official": {"error": "timeout"}}, "second")
         self.assertEqual(second["offers"][0]["status"], "stale")
         self.assertEqual(second["offers"][0]["priceLabel"], "¥68")
         self.assertEqual(second["offers"][0]["verifiedAt"], "first")
         self.assertEqual(second["sources"][0]["status"], "unavailable")
+        self.assertEqual(second["sources"][0]["resolvedUrl"], "https://www.aliyun.com/act/latest")
 
     def test_price_change_has_history_and_does_not_repeat(self):
         def result(price):
