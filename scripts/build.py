@@ -24,7 +24,7 @@ DISCOVERABILITY = (
 
 def build():
     TARGET.mkdir(exist_ok=True)
-    for name in ("index.html", "robots.txt", "sitemap.xml", "llms.txt"):
+    for name in ("index.html", "robots.txt", "sitemap.xml", "llms.txt", "task.json"):
         shutil.copyfile(ROOT / name, TARGET / name)
     shutil.copytree(ROOT / "assets", TARGET / "assets", dirs_exist_ok=True)
     page = (TARGET / "index.html").read_text(encoding="utf-8")

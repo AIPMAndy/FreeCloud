@@ -226,13 +226,13 @@ async function init() {
   if (retrying) {
     $('#error-state').hidden = true;
     $('#fallback-links').replaceChildren();
-    $('#last-check').textContent = '正在读取最新优惠';
-    const pending = document.createElement('div');
-    pending.className = 'loading';
-    pending.textContent = '正在读取优惠清单…';
-    grid.setAttribute('aria-busy', 'true');
-    grid.replaceChildren(pending);
   }
+  $('#last-check').textContent = '正在读取最新优惠';
+  const pending = document.createElement('div');
+  pending.className = 'loading';
+  pending.textContent = '正在读取优惠清单…';
+  grid.setAttribute('aria-busy', 'true');
+  grid.replaceChildren(pending);
   const linksRequest = loadLinks();
   try {
     const [dataResponse, links] = await Promise.all([fetch('./data/offers.json'), linksRequest]);

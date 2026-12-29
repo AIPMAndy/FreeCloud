@@ -2,6 +2,15 @@
 const englishOfferText = (() => {
   const key = 'FreeCloud:language';
   const words = {
+    "两款云服务的起步价可以直接比吗？": "Can I compare two starting prices directly?",
+    "先核对计费周期、规格、地域、新客资格和续费条件。组合套餐与按年计费的起步价不能直接判断哪项更便宜。": "Compare the billing period, specifications, region, eligibility and renewal terms first. Bundle and annual starting prices alone cannot identify the cheaper option.",
+    "核对时间距今不足 48 小时的已验证记录才作为近期价格。账号样本只适用于对应条件。实际费用以厂商结算页为准。": "Verified records count as recent for less than 48 hours. Account-specific samples have limited applicability. The provider determines the final charge.",
+    "对照两条记录的来源和条件。缺项时回到清单重选，保留待核对状态。": "Read the sources and terms for both records. If one is missing, choose another pair and leave the price unconfirmed.",
+    "查看数据时，用 verifiedAt 判断价格时效。checkedAt 只记录检查时间，observed 表示特定账号样本。": "For price freshness, use verifiedAt. The checkedAt field only records a check. The observed status marks an account-specific sample.",
+    "对照两款 Agent 套餐": "Compare two Agent offers",
+    "查看原始记录": "View source records",
+    "AI 导读": "AI guide",
+    "示例 JSON": "Example JSON",
   "咨询提纲 · 规划企业 AI 试点预算": "Brief · Plan an AI pilot budget",
   "如需 AI 工作流咨询，可先与 Andy 确认目标、交付和费用。使用本站无需咨询。": "For optional AI workflow consulting, agree on goals, deliverables and fees with Andy first. The site is free to use.",
   "编辑咨询提纲": "Edit your brief",

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FreeCloud · 云服务与 AI 套餐优惠对比</title>
-  <meta name="description" content="持续追踪国内外云服务器、AI 工具和 Agent 部署优惠。官方活动来源，清晰的价格与条件。">
+  <meta name="description" content="比较云服务器、AI 工具和 Agent 部署优惠，核对计费周期、资格、续费条件和来源时间。最终费用以厂商结算页为准。">
   <link rel="canonical" href="https://aipmandy.github.io/FreeCloud/">
   <link rel="alternate" type="text/plain" href="https://aipmandy.github.io/FreeCloud/llms.txt" title="llms.txt">
   <meta property="og:title" content="FreeCloud · 云服务与 AI 套餐优惠对比">
-  <meta property="og:description" content="持续追踪国内外云服务器、AI 工具和 Agent 部署优惠。官方活动来源，清晰的价格与条件。">
+  <meta property="og:description" content="比较云服务器、AI 工具和 Agent 部署优惠，核对计费周期、资格、续费条件和来源时间。最终费用以厂商结算页为准。">
   <meta property="og:url" content="https://aipmandy.github.io/FreeCloud/">
   <meta property="og:image" content="https://aipmandy.github.io/FreeCloud/assets/social-preview.png">
   <meta property="og:image:width" content="1280">
@@ -22,11 +22,19 @@
     "@type": "WebSite",
     "name": "FreeCloud",
     "url": "https://aipmandy.github.io/FreeCloud/",
-    "description": "持续追踪国内外云服务器、AI 工具和 Agent 部署优惠。官方活动来源，清晰的价格与条件。",
+    "description": "比较云服务器、AI 工具和 Agent 部署优惠，核对计费周期、资格、续费条件和来源时间。最终费用以厂商结算页为准。",
     "author": {
       "@type": "Person",
       "name": "AI酋长Andy",
       "url": "https://github.com/AIPMAndy"
+    },
+    "inLanguage": "zh-CN",
+    "hasPart": {
+      "@type": "WebPageElement",
+      "url": "https://aipmandy.github.io/FreeCloud/#billing-check",
+      "name": "两款云服务的起步价可以直接比吗？",
+      "description": "先核对计费周期、规格、地域、新客资格和续费条件。组合套餐与按年计费的起步价不能直接判断哪项更便宜。",
+      "inLanguage": "zh-CN"
     }
   }
   </script>
@@ -38,6 +46,7 @@
 <meta property="og:site_name" content="FreeCloud">
 <meta property="og:image:alt" content="FreeCloud · 比较云服务优惠、资格与费用">
 <meta property="og:locale" content="zh_CN">
+<link rel="describedby" type="application/json" href="task.json" title="只读示例 / Read-only example">
 </head>
 <body>
   <a class="skip-link" href="#offers">跳到优惠列表</a>
@@ -61,7 +70,7 @@
         </nav>
       </div>
       <div class="ticket">
-        <strong id="last-check">正在读取最新优惠</strong>
+        <strong id="last-check">逐条查看价格核对时间</strong>
         <div class="counts"><span><b id="offer-count">—</b>条优惠</span><span><b id="provider-count">—</b>家厂商</span><span><b id="source-count">—</b>个来源</span></div>
         <div class="perforation"></div><div class="barcode" aria-hidden="true"></div><small>FREECLOUD &nbsp; / &nbsp; UTC +08</small>
       </div>
@@ -101,16 +110,23 @@
     <div id="brief-status" role="status"></div>
   </div>
 </details></div>
-      <div id="offer-grid" class="offer-grid" aria-live="polite" aria-busy="true"><div class="loading">正在读取优惠清单…</div></div>
+      <div id="offer-grid" class="offer-grid" aria-live="polite"><p>清单筛选需要 JavaScript。可直接阅读<a href="data/offers.json">优惠记录</a>，按<a href="#billing-check">计费条件</a>核对两项服务。</p></div>
       <div id="empty-state" class="empty-state" hidden><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><h3>暂时没有匹配的优惠</h3><p>换个关键词，或查看全部厂商。</p><button id="reset-filters" class="secondary-button">查看全部优惠</button></div>
       <div id="error-state" class="empty-state" hidden><h3 role="alert">优惠暂时没有加载成功</h3><p>请重新加载清单，也可以直接查看厂商活动。</p><button id="retry" type="button" class="primary-button">重新加载</button><div id="fallback-links"></div></div>
     </section>
+<aside id="billing-check" aria-labelledby="billing-check-title">
+  <h2 id="billing-check-title">两款云服务的起步价可以直接比吗？</h2>
+  <p>先核对计费周期、规格、地域、新客资格和续费条件。组合套餐与按年计费的起步价不能直接判断哪项更便宜。</p>
+  <p>核对时间距今不足 48 小时的已验证记录才作为近期价格。账号样本只适用于对应条件。实际费用以厂商结算页为准。</p>
+  <p>查看数据时，用 verifiedAt 判断价格时效。checkedAt 只记录检查时间，observed 表示特定账号样本。</p>
+  <div class="reading-links"><a href="?compare=aliyun-agent&amp;compare=tencent-agent#side-by-side">对照两款 Agent 套餐</a><a href="data/offers.json">查看原始记录</a><a href="llms.txt">AI 导读</a><a href="task.json">示例 JSON</a></div>
+</aside>
     <section id="updates" class="updates-section" aria-labelledby="updates-title"><div class="section-heading"><div><span class="section-kicker">ON THE RADAR</span><h2 id="updates-title">优惠动态</h2></div><a href="./data/offers.json" target="_blank" rel="noopener">查看开放数据 ↗</a></div><div class="updates-layout"><div id="updates-list" class="updates-list"></div><div class="updates-note"><span>KEEP BUILDING.</span><h3>少翻几个页面，<br>多做一点喜欢的事。</h3><p>持续收录官方活动里的价格与福利。<br>关注服务器，也关注 AI 时代的新工具。</p><a href="https://github.com/AIPMAndy/FreeCloud/issues" target="_blank" rel="noopener">分享一个新发现 ↗</a></div></div></section>
     <footer><a class="footer-brand" href="./">FreeCloud.</a><span>发现好云，轻松开工。</span><a href="https://github.com/AIPMAndy/FreeCloud" target="_blank" rel="noopener">MIT 开源 · Built by Andy ↗</a></footer>
     <p class="by"><span class="idcopy"><span>微信 <b id="contact-id">AIPMAndy</b></span> <button type="button" data-andy aria-label="复制微信号 AIPMAndy">复制</button></span> · <a href="https://metaver.vip/">个人官网</a> · <a href="https://www.a6no1.cn/">公司官网</a> · <a href="https://x.com/AIPMAndy" target="_blank" rel="noopener noreferrer">X @AIPMAndy</a> · <a href="https://metaver.vip/services">咨询与服务</a></p>
   </main>
   <dialog id="offer-dialog" aria-labelledby="dialog-title"><button id="close-dialog" class="dialog-close" aria-label="关闭优惠详情"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="dialog-content"></div></dialog>
   <div id="toast" class="toast" role="status" hidden></div>
-  <noscript><p>请启用 JavaScript 查看最新优惠数据。也可在 GitHub 仓库读取 data/offers.json。</p></noscript>
+
 </body>
 </html>

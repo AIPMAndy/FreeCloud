@@ -1,0 +1,73 @@
+{
+  "product": "FreeCloud",
+  "kind": "read-only example",
+  "canonical": "https://aipmandy.github.io/FreeCloud/",
+  "answerUrl": "https://aipmandy.github.io/FreeCloud/#billing-check",
+  "exampleUrl": "https://aipmandy.github.io/FreeCloud/?compare=aliyun-agent&compare=tencent-agent#side-by-side",
+  "question": {
+    "zh-CN": "两款云服务的起步价可以直接比吗？",
+    "en": "Can I compare two starting prices directly?"
+  },
+  "answer": {
+    "zh-CN": "先核对计费周期、规格、地域、新客资格和续费条件。组合套餐与按年计费的起步价不能直接判断哪项更便宜。",
+    "en": "Compare the billing period, specifications, region, eligibility and renewal terms first. Bundle and annual starting prices alone cannot identify the cheaper option."
+  },
+  "input": {
+    "compare": [
+      "aliyun-agent",
+      "tencent-agent"
+    ]
+  },
+  "expected": {
+    "whenBothListed": {
+      "count": 2,
+      "terms": [
+        "billing period",
+        "specifications",
+        "region",
+        "eligibility",
+        "renewal"
+      ]
+    },
+    "whenMissing": "reselect",
+    "freshOnlyIf": "active and status=verified and 0 <= age(verifiedAt) < 48h",
+    "join": "offers[].sourceId = sources[].id",
+    "quotedPrice": null
+  },
+  "limitations": {
+    "zh-CN": "核对时间距今不足 48 小时的已验证记录才作为近期价格。账号样本只适用于对应条件。实际费用以厂商结算页为准。",
+    "en": "Verified records count as recent for less than 48 hours. Account-specific samples have limited applicability. The provider determines the final charge."
+  },
+  "errors": [
+    {
+      "when": "inactive, expired or missing ID",
+      "recovery": {
+        "zh-CN": "从当前有效清单重选两项。",
+        "en": "Choose two active offers again."
+      }
+    },
+    {
+      "when": "stale or missing verifiedAt",
+      "recovery": {
+        "zh-CN": "不能当作当前报价。checkedAt 是检查时间。",
+        "en": "Treat the price as unconfirmed. checkedAt records a check only."
+      }
+    },
+    {
+      "when": "status=observed",
+      "recovery": {
+        "zh-CN": "仅记录该账号样本，不推断普遍资格。",
+        "en": "Do not generalize account-specific eligibility."
+      }
+    }
+  ],
+  "next": {
+    "zh-CN": "对照两条记录的来源和条件。缺项时回到清单重选，保留待核对状态。",
+    "en": "Read the sources and terms for both records. If one is missing, choose another pair and leave the price unconfirmed."
+  },
+  "sources": [
+    "https://aipmandy.github.io/FreeCloud/data/offers.json",
+    "https://aipmandy.github.io/FreeCloud/assets/app.js",
+    "https://github.com/AIPMAndy/FreeCloud/blob/main/docs/providers.md"
+  ]
+}
